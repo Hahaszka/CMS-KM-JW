@@ -1,0 +1,25 @@
+{
+  "name": "zespol3/kawiarnia-sheets",
+  "description": "WooCommerce integration with Google Sheets for the Kawiarnia store.",
+  "type": "wordpress-plugin",
+  "require": {
+    "php": ">=8.2",
+    "google/apiclient": "^2.15"
+  },
+  "autoload": {
+    "psr-4": {
+      "Kawiarnia\\Sheets\\": "src/"
+    }
+  },
+  "scripts": {
+    "pre-autoload-dump": "Google\\Task\\Composer::cleanup"
+  },
+  "extra": {
+    "google/apiclient-services": [
+      "Sheets"
+    ]
+  },
+  "config": {
+    "sort-packages": true
+  }
+}
