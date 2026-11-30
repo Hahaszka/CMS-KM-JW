@@ -130,6 +130,35 @@ input[type="button"],
   box-shadow: 0 2px 6px rgba(27, 18, 12, 0.08);
 }
 
+.btn::after,
+button::after,
+.button::after,
+input[type="submit"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: none;
+  pointer-events: none;
+}
+
+.btn:hover::after,
+button:hover::after,
+.button:hover::after,
+input[type="submit"]:hover::after {
+  left: 150%;
+  transition: left 0.75s ease-in-out;
+}
+
 .btn:active,
 button:active,
 input[type="submit"]:active {
@@ -785,6 +814,93 @@ input[type="submit"]:hover {
 
 .coffee-search-submit:hover {
   transform: none !important;
+  box-shadow: 0 4px 12px rgba(184, 103, 40, 0.35) !important;
+}
+
+/* Dostępność: ukryte dla widoku, czytelne dla czytników ekranowych */
+.screen-reader-text {
+  border: 0;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  word-wrap: normal !important;
+}
+
+/* Fallback dla standardowego formularza wyszukiwania WordPress i bloku Gutenberga */
+.search-form,
+.wp-block-search__inside-wrapper {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 520px !important;
+  margin: 0 auto !important;
+  background: #ffffff !important;
+  border: 1.5px solid var(--c-border) !important;
+  border-radius: var(--radius-pill) !important;
+  padding: 5px 6px 5px 18px !important;
+  box-shadow: 0 4px 12px rgba(27, 18, 12, 0.04) !important;
+  transition: var(--transition) !important;
+  position: relative !important;
+}
+
+.search-form:focus-within,
+.wp-block-search__inside-wrapper:focus-within {
+  border-color: var(--c-roast-amber) !important;
+  box-shadow:
+    0 0 0 3px var(--c-roast-glow),
+    0 8px 20px rgba(27, 18, 12, 0.08) !important;
+}
+
+.search-form label {
+  flex-grow: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+.search-form .search-field,
+.wp-block-search__input {
+  width: 100% !important;
+  border: none !important;
+  outline: none !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.94rem !important;
+  color: var(--c-espresso-950) !important;
+  background: transparent !important;
+  padding: 8px 6px !important;
+  box-shadow: none !important;
+}
+
+.search-form .search-field::placeholder,
+.wp-block-search__input::placeholder {
+  color: #a4978d !important;
+}
+
+.search-form .search-submit,
+.wp-block-search__button {
+  background: linear-gradient(180deg, #c57634 0%, #b86728 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: var(--radius-pill) !important;
+  padding: 10px 22px !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  transition: var(--transition) !important;
+  box-shadow: none !important;
+}
+
+.search-form .search-submit:hover,
+.wp-block-search__button:hover {
+  background: linear-gradient(180deg, #b86728 0%, #9c531a 100%) !important;
+  transform: translateY(-1px) !important;
   box-shadow: 0 4px 12px rgba(184, 103, 40, 0.35) !important;
 }
 

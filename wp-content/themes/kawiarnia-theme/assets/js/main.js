@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', function () {
     /* ==========================================================================
        4. Elastic Click Feedback for Buttons
        ========================================================================== */
-    const interactiveButtons = document.querySelectorAll('.btn, button, input[type="submit"], .page-numbers');
+    const interactiveButtons = document.querySelectorAll('.btn, button, input[type="submit"], .page-numbers, .search-submit, .coffee-search-submit, .button');
     interactiveButtons.forEach(button => {
         button.addEventListener('mousedown', function () {
             anime({
@@ -194,11 +194,11 @@ document.addEventListener('DOMContentLoaded', function () {
  * Ciągła, ambientowa animacja ziaren kawy i unoszącego się aromatu na Canvasie (60 FPS)
  */
 function initCoffeeHeroCanvas() {
-    const canvas = document.getElementById('coffee-hero-canvas');
+    const canvas = document.querySelector('.hero-canvas') || document.getElementById('coffee-hero-canvas');
     if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
-    const heroSection = canvas.closest('.hero-section');
+    const heroSection = canvas.closest('.hero-section') || canvas.parentElement;
     if (!heroSection) return;
 
     let width = 0;
@@ -391,15 +391,20 @@ function initCoffeeHeroCanvas() {
         animFrameId = requestAnimationFrame(loop);
     }
 
-    // Wstrzymanie pętli gdy sekcja nie jest na ekranie (oszczędność baterii i CPU)
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            isVisible = entry.isIntersecting;
-            if (isVisible && !animFrameId) {
-                animFrameId = requestAnimationFrame(loop);
-            }
-        });
-    }, { threshold: 0.05 });
+    // Uruchomienie pętli animacji
+    animFrameId = requestAnimationFrame(loop);
 
-    observer.observe(heroSection);
+    // Wstrzymanie pętli gdy sekcja nie jest na ekranie (oszczędność baterii i CPU)
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                isVisible = entry.isIntersecting;
+                if (isVisible && !animFrameId) {
+                    animFrameId = requestAnimationFrame(loop);
+                }
+            });
+        }, { threshold: 0.05 });
+
+        observer.observe(heroSection);
+    }
 }

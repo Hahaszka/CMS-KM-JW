@@ -12,9 +12,12 @@ echo "=========================================================="
 # 1. Uruchomienie kontenerów jeśli leżą
 docker compose up -d
 
-# 2. Kopiowanie i nadpisywanie plików
-echo "[1/3] Kopiowanie lokalnego wp-content/ do kontenera..."
-docker cp ./wp-content/. cms_wordpress:/var/www/html/wp-content/
+# 2. Kopiowanie i nadpisywanie plików motywu i wtyczek
+echo "[1/3] Kopiowanie lokalnego motywu i wtyczek do kontenera..."
+docker cp ./wp-content/themes/kawiarnia-theme/. cms_wordpress:/var/www/html/wp-content/themes/kawiarnia-theme/
+if [ -d "./wp-content/plugins/kawiarnia-sheets" ]; then
+    docker cp ./wp-content/plugins/kawiarnia-sheets/. cms_wordpress:/var/www/html/wp-content/plugins/kawiarnia-sheets/
+fi
 
 # 3. Uprawnienia
 echo "[2/3] Ustawianie uprawnień www-data..."

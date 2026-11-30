@@ -17,11 +17,16 @@ if %ERRORLEVEL% neq 0 (
 :: 2. Uruchomienie kontenerow jesli nie dzialaja
 docker compose up -d
 
-:: 3. Kopiowanie i nadpisywanie plikow motywu
+:: 3. Kopiowanie i nadpisywanie plikow motywu i wlasnych wtyczek
 if exist "wp-content\themes\kawiarnia-theme" (
     echo [1/3] Kopiowanie i nadpisywanie motywu kawiarnia-theme...
     docker cp .\wp-content\themes\kawiarnia-theme\. cms_wordpress:/var/www/html/wp-content/themes/kawiarnia-theme/
     echo   -^> Motyw zsynchronizowany!
+)
+if exist "wp-content\plugins\kawiarnia-sheets" (
+    echo [+] Kopiowanie wtyczki kawiarnia-sheets...
+    docker cp .\wp-content\plugins\kawiarnia-sheets\. cms_wordpress:/var/www/html/wp-content/plugins/kawiarnia-sheets/
+    echo   -^> Wtyczka kawiarnia-sheets zsynchronizowana!
 )
 
 :: 4. Przeladowanie Apache (czyszczenie OPcache)
